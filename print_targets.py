@@ -1,13 +1,21 @@
 import serial_protocol
+import logging
 
 import serial
 
+logger = logging.getLogger(__name__)
+logging.basicConfig(filename='datalog.log', encoding='utf-8', level=logging.DEBUG)
+
 # Open the serial port
 ser = serial.Serial('/dev/ttyAMA0', 256000, timeout=1)
+
+# Enable multitracking
 multitracking = serial_protocol.multi_target_tracking(ser)
 print("Multitracking enabled:", multitracking)
+
 try:
     while True:
+
         # Read a line from the serial port
         serial_port_line = ser.read_until(serial_protocol.REPORT_TAIL)
 
@@ -38,6 +46,23 @@ try:
         print(f'Target 3 distance res: {target3_distance_res} mm')
 
         print('-' * 30)
+
+        # Log all targets at DEBUG level
+        logger.debug(f'Target 1 x-coordinate: {target1_x} mm')
+        logger.debug(f'Target 1 y-coordinate: {target1_y} mm')
+        logger.debug(f'Target 1 speed: {target1_speed} cm/s')
+        logger.debug(f'Target 1 distance res: {target1_distance_res} mm')
+
+        logger.debug(f'Target 2 x-coordinate: {target2_x} mm')
+        logger.debug(f'Target 2 y-coordinate: {target2_y} mm')
+        logger.debug(f'Target 2 speed: {target2_speed} cm/s')
+        logger.debug(f'Target 2 distance res: {target2_distance_res} mm')
+
+        logger.debug(f'Target 3 x-coordinate: {target3_x} mm')
+        logger.debug(f'Target 3 y-coordinate: {target3_y} mm')
+        logger.debug(f'Target 3 speed: {target3_speed} cm/s')
+        logger.debug(f'Target 3 distance res: {target3_distance_res} mm')
+        logger.debug("")
 
 except KeyboardInterrupt:
     # Close the serial port on keyboard interrupt
