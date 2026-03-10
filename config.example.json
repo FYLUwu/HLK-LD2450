@@ -1,0 +1,26 @@
+{
+  "mqtt": {
+    "broker_host": "localhost",
+    "broker_port": 1883,
+    "username": null,
+    "password": null,
+    "client_id": "hlk-ld2450",
+    "base_topic": "sensors/hlk-2450",
+    "qos": 0,
+    "retain": false
+  },
+  "sensor": {
+    "port": "/dev/ttyAMA0",
+    "baudrate": 256000
+  },
+  "zones": {
+    "database": "zones.db"
+  },
+  "web": {
+    "host": "0.0.0.0",
+    "port": 8000
+  },
+  "publishing": {
+    "target_update_interval": 0.5
+  }
+}

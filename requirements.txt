@@ -4,3 +4,10 @@ flask
 flask-socketio
 python-socketio
 eventlet
+
+# Zone Management System Dependencies
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+aiosqlite>=0.19.0
+asyncio-mqtt>=0.16.0
+websockets>=12.0

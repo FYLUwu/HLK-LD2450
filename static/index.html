@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HLK-LD2450 Zone Management</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>HLK-LD2450 Zone Management</h1>
+            <div class="status">
+                <span class="status-indicator" id="wsStatus"></span>
+                <span id="wsStatusText">Verbinde...</span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Linke Sidebar: Zone Liste -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>Zonen</h2>
+                    <button id="addZoneBtn" class="btn btn-primary">+ Neue Zone</button>
+                </div>
+                <div id="zoneList" class="zone-list">
+                    <!-- Zones werden hier dynamisch eingefügt -->
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3>Statistiken</h3>
+                    <div id="statistics" class="statistics">
+                        <div class="stat-item">
+                            <span class="stat-label">Zonen gesamt:</span>
+                            <span class="stat-value" id="statTotal">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Aktiv:</span>
+                            <span class="stat-value" id="statEnabled">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Belegt:</span>
+                            <span class="stat-value" id="statOccupied">0</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Hauptbereich: Canvas für Visualisierung -->
+            <main class="canvas-container">
+                <div class="canvas-header">
+                    <h2>Sensor-Ansicht</h2>
+                    <div class="canvas-controls">
+                        <label>
+                            <input type="checkbox" id="showGrid" checked>
+                            Raster anzeigen
+                        </label>
+                        <label>
+                            <input type="checkbox" id="snapToGrid" checked>
+                            Am Raster einrasten
+                        </label>
+                    </div>
+                </div>
+                <div class="canvas-wrapper">
+                    <canvas id="zoneCanvas" width="800" height="600"></canvas>
+                </div>
+                <div class="canvas-info">
+                    <div id="cursorPos">X: 0mm, Y: 0mm</div>
+                    <div id="targetInfo">Targets: 0</div>
+                </div>
+            </main>
+
+            <!-- Rechte Sidebar: Zone Editor -->
+            <aside class="editor" id="zoneEditor" style="display: none;">
+                <div class="editor-header">
+                    <h2 id="editorTitle">Zone bearbeiten</h2>
+                    <button id="closeEditor" class="btn-close">×</button>
+                </div>
+                <form id="zoneForm">
+                    <div class="form-group">
+                        <label for="zoneName">Name:</label>
+                        <input type="text" id="zoneName" name="name" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="zoneXMin">X Min (mm):</label>
+                            <input type="number" id="zoneXMin" name="x_min" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="zoneXMax">X Max (mm):</label>
+                            <input type="number" id="zoneXMax" name="x_max" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="zoneYMin">Y Min (mm):</label>
+                            <input type="number" id="zoneYMin" name="y_min" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="zoneYMax">Y Max (mm):</label>
+                            <input type="number" id="zoneYMax" name="y_max" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="zoneEnabled" name="enabled" checked>
+                            Zone aktiviert
+                        </label>
+                    </div>
+                    
+                    <div class="form-info">
+                        <div>Breite: <span id="zoneWidth">0</span> mm</div>
+                        <div>Höhe: <span id="zoneHeight">0</span> mm</div>
+                        <div>Fläche: <span id="zoneArea">0</span> mm²</div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Speichern</button>
+                        <button type="button" id="deleteZoneBtn" class="btn btn-danger">Löschen</button>
+                        <button type="button" id="cancelEditBtn" class="btn">Abbrechen</button>
+                    </div>
+                </form>
+            </aside>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
